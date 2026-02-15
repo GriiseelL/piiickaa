@@ -1,0 +1,119 @@
+body{
+  background: mistyrose;
+  margin:0;
+}
+
+#banner{
+  padding-top: 10%;
+  display: block;
+  margin: auto;
+}
+
+/* ========================= */
+/* GRID */
+/* ========================= */
+
+#items{
+  display:grid;
+  grid-template-columns: .5fr .5fr .5fr;
+  grid-template-areas: "lw en rw";
+}
+
+/* ========================= */
+/* WINGS */
+/* ========================= */
+
+#rightwing{
+  max-width: 80%;
+  animation:flap1 1s infinite;
+  grid-area:rw;
+}
+
+#leftwing{
+  max-width: 80%;
+  grid-area: lw;
+  padding-left: 20%;
+  padding-top: 2%;
+  animation:flap2 1s infinite;
+}
+
+@keyframes flap1 {
+  0% { transform:rotate(10deg) translateY(15px); }
+  50% { transform:rotate(5deg) translateY(15px); }
+}
+
+@keyframes flap2 {
+  0% { transform:rotate(-10deg) translateY(15px); }
+  50% { transform:rotate(-5deg) translateY(15px); }
+}
+
+/* ========================= */
+/* LETTER */
+/* ========================= */
+
+#letter{
+  padding-top: 10%;
+  grid-area: en;
+  position: relative;
+}
+
+#heart{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  animation: heart 1s infinite;
+  z-index: 2;        /* 🔥 penting */
+  cursor: pointer;   /* 🔥 penting */
+}
+
+@keyframes heart {
+  0% { transform: translate(-50%, -50%) scale(.8); }
+  50% { transform: translate(-50%, -42%) scale(.9); }
+  100% { transform: translate(-50%, -50%) scale(.8); }
+}
+
+#envelope{
+  max-width:100%;
+  animation: floaty 1s infinite;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes floaty {
+  0% { transform:translateY(0); }
+  50% { transform:translateY(12px); }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width:768px){
+
+  #banner{
+    padding-top: 20%;
+    width: 80%;
+  }
+
+  #items{
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "lw en rw";
+    transform: scale(0.85);
+  }
+
+  #leftwing,
+  #rightwing{
+    max-width: 60%;
+    padding: 0;
+  }
+
+  #envelope{
+    max-width:200px;
+  }
+
+  #heart{
+    width:50px;
+  }
+
+}

@@ -1,0 +1,129 @@
+/* RESET */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY CENTER */
+body {
+  font-family: 'Shadows Into Light Two', cursive;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(-45deg, white, #fee4e1, #b4d3dd, #bab4dd);
+  background-size: 400% 400%;
+  animation: Gradient 15s ease infinite;
+}
+
+/* GRADIENT */
+@keyframes Gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* MAIN CONTAINER */
+main{
+  position: relative;
+  width: 590px;
+  height: 620px;
+  perspective: 1500px;
+}
+
+/* FRONT */
+#front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #0b6570;
+  text-align: center;
+  padding-top: 5%;
+  border: 1px solid #000;
+
+  transform-origin: left;
+  transition: transform 1s;
+  backface-visibility: hidden;
+  z-index: 2;
+}
+
+/* INSIDE */
+#inside {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  text-align: center;
+  padding-top: 5%;
+  border: 1px solid #000;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+/* FLIP CLASS (dipakai JS) */
+.open-card {
+  transform: rotateY(-180deg);
+}
+
+/* CONTENT */
+#front-title {
+  max-width: 90%;
+  padding-bottom: 3%;
+}
+
+#front-pic {
+  max-width: 75%;
+}
+
+#inside-recipient {
+  font-size: 14px;
+  padding: 20px 0 30px 0;
+  display: block;
+}
+
+#inside-pic {
+  height: 150px;
+  margin-bottom: 32px;
+}
+
+#message {
+  font-size: 14px;
+  padding: 0 20px;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+
+  main{
+    width: 90%;
+    height: auto;
+    aspect-ratio: 590 / 620;
+  }
+
+  #message{
+    font-size: 13px;
+  }
+
+}
+.back-btn{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 8px 14px;
+  background: #ffffff;
+  color: #000;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+
+.back-btn:hover{
+  background: #f2f2f2;
+  transform: translateY(-2px);
+}
